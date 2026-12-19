@@ -1,0 +1,164 @@
+* {
+      box-sizing: border-box;
+    }
+
+    .slideshow {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #101820;
+      color: #fff;
+      font-family: system-ui, sans-serif;
+    }
+
+    .slideshow {
+      position: relative;
+      width: min(100%, 960px);
+      height: clamp(320px, 65vh, 600px);
+      overflow: hidden;
+      position: relative;
+      width: 100vw;
+      isolation: isolate;
+      background: #263746;
+      box-shadow: 0 24px 70px #0008;
+    }
+
+    .slide {
+      position: absolute;
+      width: 100vw;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      padding: clamp(24px, 6vw, 64px);
+      background-position: center;
+      background-size: cover;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 700ms ease, transform 5s ease;
+    }
+
+    .slide::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(transparent 25%, rgb(0 0 0 / 70%));
+      content: "";
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .slide-copy {
+      max-width: 600px;
+      text-shadow: 0 2px 12px #0009;
+    }
+
+    .slide-copy h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 6vw, 4rem);
+      line-height: 1.05;
+      
+      color: #fff;
+    }
+
+    .slide-copy p {
+      margin: 0;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: #fff;
+    }
+
+    .controls {
+      position: absolute;
+      inset: 50% 16px auto;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+    }
+
+    .controls button,
+    .indicators button {
+      border: 0;
+      color: #fff;
+      background: rgb(0 0 0 / 45%);
+      cursor: pointer;
+    }
+
+    .controls button {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+    }
+
+    .controls button:hover,
+    .controls button:focus-visible,
+    .indicators button:hover,
+    .indicators button:focus-visible {
+      background: #000c;
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+
+    .indicators {
+      position: absolute;
+      right: 0;
+      bottom: 20px;
+      left: 0;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .indicators button {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    .indicators button[aria-current="true"] {
+      background: #fff;
+      box-shadow: 0 0 0 2px rgb(0 0 0 / 35%);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    .breadcrumb-text p {
+  color: #136402;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 7px;
+}
+
+.breadcrumb-text h1 {
+  font-size: 50px;
+  font-weight: 900;
+  color: #000000;
+  margin: 0;
+  margin-top: 20px;
+}
+
+
+
+@keyframes load {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes a2 {
+  to {
+    transform: rotate(-360deg);
+  }
+}

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Background image slideshow</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #101820;
+      color: #fff;
+      font-family: system-ui, sans-serif;
+    }
+
+    .slideshow {
+      position: relative;
+      width: min(100%, 960px);
+      height: clamp(320px, 65vh, 600px);
+      overflow: hidden;
+      border-radius: 20px;
+      isolation: isolate;
+      background: #263746;
+      box-shadow: 0 24px 70px #0008;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      padding: clamp(24px, 6vw, 64px);
+      background-position: center;
+      background-size: cover;
+      opacity: 0;
+      transform: scale(1.03);
+      transition: opacity 700ms ease, transform 5s ease;
+    }
+
+    .slide::before {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(transparent 25%, rgb(0 0 0 / 70%));
+      content: "";
+    }
+
+    .slide.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .slide-copy {
+      max-width: 600px;
+      text-shadow: 0 2px 12px #0009;
+    }
+
+    .slide-copy h1 {
+      margin: 0 0 8px;
+      font-size: clamp(2rem, 6vw, 4rem);
+      line-height: 1.05;
+    }
+
+    .slide-copy p {
+      margin: 0;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+    }
+
+    .controls {
+      position: absolute;
+      inset: 50% 16px auto;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+    }
+
+    .controls button,
+    .indicators button {
+      border: 0;
+      color: #fff;
+      background: rgb(0 0 0 / 45%);
+      cursor: pointer;
+    }
+
+    .controls button {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 1.5rem;
+    }
+
+    .controls button:hover,
+    .controls button:focus-visible,
+    .indicators button:hover,
+    .indicators button:focus-visible {
+      background: #000c;
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+
+    .indicators {
+      position: absolute;
+      right: 0;
+      bottom: 20px;
+      left: 0;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .indicators button {
+      width: 10px;
+      height: 10px;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    .indicators button[aria-current="true"] {
+      background: #fff;
+      box-shadow: 0 0 0 2px rgb(0 0 0 / 35%);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="slideshow" aria-label="Featured destinations">
+    <div class="slide is-active"
+         role="img"
+         aria-label="Mountain landscape at sunset"
+         style="background-image: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=85')">
+      <div class="slide-copy">
+        <h1>Find your next view</h1>
+        <p>Beautiful places, one slide at a time.</p>
+      </div>
+    </div>
+    <div class="slide"
+         role="img"
+         aria-label="Green mountain valley beside a lake"
+         style="background-image: url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=85')">
+      <div class="slide-copy">
+        <h1>Take the scenic route</h1>
+        <p>Make room for a little adventure.</p>
+      </div>
+    </div>
+    <div class="slide"
+         role="img"
+         aria-label="Sunlit mountain peaks"
+         style="background-image: url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1600&q=85')">
+      <div class="slide-copy">
+        <h1>Get a fresh perspective</h1>
+        <p>Your next favorite place is out there.</p>
+      </div>
+    </div>
+
+    <div class="controls" aria-label="Slideshow controls">
+      <button type="button" class="previous" aria-label="Previous slide">‹</button>
+      <button type="button" class="next" aria-label="Next slide">›</button>
+    </div>
+    <div class="indicators" aria-label="Choose a slide"></div>
+  </section>
+
+  <script>
+    const slides = [...document.querySelectorAll(".slide")];
+    const indicators = document.querySelector(".indicators");
+    let activeIndex = 0;
+
+    slides.forEach((_, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.setAttribute("aria-label", `Show slide ${index + 1}`);
+      button.addEventListener("click", () => showSlide(index));
+      indicators.append(button);
+    });
+
+    const indicatorButtons = [...indicators.querySelectorAll("button")];
+
+    function showSlide(index) {
+      activeIndex = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle("is-active", i === activeIndex);
+      });
+      indicatorButtons.forEach((button, i) => {
+        if (i === activeIndex) {
+          button.setAttribute("aria-current", "true");
+        } else {
+          button.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    document.querySelector(".previous").addEventListener("click", () => {
+      showSlide(activeIndex - 1);
+    });
+    document.querySelector(".next").addEventListener("click", () => {
+      showSlide(activeIndex + 1);
+    });
+
+    showSlide(0);
+    window.setInterval(() => {
+      if (!document.hidden) showSlide(activeIndex + 1);
+    }, 5000);
+  </script>
+</body>
+</html>

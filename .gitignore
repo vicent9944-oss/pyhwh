@@ -1,0 +1,7 @@
+.vscode/
+.env
+.env.*
+!.env.example
+desktop.ini
+Thumbs.db
+*.log
